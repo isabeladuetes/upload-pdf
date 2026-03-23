@@ -14,10 +14,11 @@ app.get('/', (req, res) => {
 });
 
 // Rotas
-app.use('/alunos', alunoRoutes);
-app.use('/alunos', fotoRoutes);
 app.use('/alunos', pdfRoutes);
+app.use('/alunos', fotoRoutes);
+app.use('/alunos', alunoRoutes);
 app.use('/uploads', express.static('uploads'));
+// Serve os arquivos de imagem da pasta uploads sem intervenção do controller
 
 app.use((req, res) => {
     res.status(404).json({ error: 'Rota não encontrada' });
